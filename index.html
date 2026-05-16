@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chilled_Foxxy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050505;
+  --panel:rgba(255,255,255,0.06);
+  --panel2:rgba(255,255,255,0.08);
+  --text:white;
+  --muted:#b8b8b8;
+  --accent:#00ff99;
+  --accent2:#00c3ff;
+  --shadow:0 0 30px rgba(0,255,153,0.25);
+}
+
+body.light{
+  --bg:#f5f5f5;
+  --panel:rgba(255,255,255,0.75);
+  --panel2:rgba(255,255,255,0.9);
+  --text:#111;
+  --muted:#555;
+  --accent:#00a86b;
+  --accent2:#0088ff;
+  --shadow:0 0 20px rgba(0,168,107,0.15);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',system-ui;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow:hidden;
+  transition:0.35s ease;
+}
+
+#bg{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  filter:blur(60px);
+  transform:scale(1.2);
+}
+
+.app{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:280px 1fr;
+  height:100vh;
+}
+
+.sidebar{
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(18px);
+  border-right:1px solid rgba(255,255,255,0.08);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:22px;
+  padding:18px;
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
+}
+
+.upload{
+  display:block;
+  padding:14px;
+  border-radius:18px;
+  text-align:center;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:black;
+  font-weight:700;
+  transition:0.25s;
+}
+
+.upload:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+
+.upload input{display:none;}
+
+.themeBtns{
+  display:flex;
+  gap:10px;
+}
+
+.themeBtns button,
+.controls button,
+.youtube button{
+  flex:1;
+  border:none;
+  border-radius:14px;
+  padding:12px;
+  cursor:pointer;
+  font-weight:600;
+  color:white;
+  background:var(--panel2);
+  transition:0.25s;
+}
+
+.themeBtns button:hover,
+.controls button:hover,
+.youtube button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(0,255,153,0.25);
+}
+
+.main{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.topbar{
+  display:flex;
+  gap:12px;
+  padding:20px;
+}
+
+.searchWrap{
+  flex:1;
+  position:relative;
+}
+
+.topbar input,
+.youtube input{
+  width:100%;
+  border:none;
+  outline:none;
+  border-radius:18px;
+  padding:14px 18px;
+  background:var(--panel);
+  color:var(--text);
+  backdrop-filter:blur(12px);
+  font-size:15px;
+}
+
+.player{
+  margin:0 20px;
+  background:var(--panel);
+  border-radius:24px;
+  padding:18px;
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  animation:fadeUp 0.7s ease;
+}
+
+.player audio{
+  flex:1;
+  min-width:240px;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+}
+
+.nowPlaying{
+  font-weight:600;
+  color:var(--accent);
+}
+
+.panel{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  padding:20px;
+  overflow:auto;
+}
+
+.box{
+  background:var(--panel);
+  border-radius:24px;
+  padding:18px;
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.08);
+  animation:fadeUp 0.7s ease;
+}
+
+.box h3{
+  margin-bottom:16px;
+  color:var(--accent);
+}
+
+ul{
+  list-style:none;
+}
+
+li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px;
+  margin-bottom:12px;
+  background:var(--panel2);
+  border-radius:18px;
+  transition:0.25s;
+  cursor:pointer;
+}
+
+li:hover{
+  transform:translateX(4px) scale(1.01);
+  background:rgba(0,255,153,0.15);
+}
+
+.songName{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:75%;
+}
+
+.delete{
+  color:#ff5f5f;
+  font-size:18px;
+}
+
+.youtube{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.youtube iframe{
+  width:100%;
+  height:240px;
+  border:none;
+  border-radius:20px;
+}
+
+canvas#viz{
+  width:100%;
+  height:120px;
+  margin-top:18px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.03);
+}
+
+.glow{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  box-shadow:0 0 60px rgba(0,255,153,0.08);
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:950px){
+  .app{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    border-right:none;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    padding:18px;
+  }
+
+  .panel{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:600px){
+  body{
+    overflow:auto;
+  }
+
+  .topbar,
+  .panel{
+    padding:14px;
+  }
+
+  .player{
+    margin:0 14px;
+    padding:14px;
+  }
+
+  .controls{
+    width:100%;
+    flex-wrap:wrap;
+  }
+
+  .controls button{
+    min-width:80px;
+  }
+
+  .logo{
+    font-size:22px;
+  }
+}
+</style>
+</head>
+<body class="dark">
+
+<canvas id="bg"></canvas>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="logo">🎧 FoxxyMusic</div>
+
+    <div class="card">
+      <label class="upload">
+        + Upload Music
+        <input type="file" id="file" accept="audio/*" multiple>
+      </label>
+    </div>
+
+    <div class="card">
+      <h3>Themes</h3>
+      <div class="themeBtns">
+        <button onclick="setTheme('dark')">🌑 Dark</button>
+        <button onclick="setTheme('light')">☀ Light</button>
+      </div>
+    </div>
+
+    <div class="card youtube">
+      <h3>YouTube Search</h3>
+      <input id="ytSearch" placeholder="Search songs on YouTube...">
+      <button onclick="searchYT()">Search</button>
+      <iframe id="ytFrame" allowfullscreen></iframe>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div class="searchWrap">
+        <input id="search" placeholder="Search your library...">
+      </div>
+    </div>
+
+    <div class="player">
+
+      <audio id="audio" controls></audio>
+
+      <div class="controls">
+        <button onclick="prev()">⏮</button>
+        <button onclick="next()">⏭</button>
+        <button onclick="toggleRepeat()" id="repeat">🔁 OFF</button>
+        <button onclick="toggleBass()">🎧 Bass</button>
+      </div>
+
+      <div class="nowPlaying" id="now">Nothing Playing</div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="box">
+        <div class="glow"></div>
+        <h3>Library</h3>
+        <ul id="list"></ul>
+      </div>
+
+      <div class="box">
+        <div class="glow"></div>
+        <h3>Now Playing</h3>
+        <div id="info">Select a song</div>
+        <canvas id="viz"></canvas>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+let db;
+let songs=[];
+let filtered=[];
+let index=-1;
+let repeat=false;
+let bassOn=false;
+
+const audio=document.getElementById('audio');
+const list=document.getElementById('list');
+const now=document.getElementById('now');
+const info=document.getElementById('info');
+const search=document.getElementById('search');
+
+/* AUDIO */
+const AudioContext=window.AudioContext||window.webkitAudioContext;
+const ctxAudio=new AudioContext();
+
+const analyser=ctxAudio.createAnalyser();
+analyser.fftSize=128;
+
+const source=ctxAudio.createMediaElementSource(audio);
+const gainNode=ctxAudio.createGain();
+const bass=new BiquadFilterNode(ctxAudio,{
+  type:'lowshelf',
+  frequency:200,
+  gain:0
+});
+
+source.connect(bass);
+bass.connect(gainNode);
+gainNode.connect(analyser);
+analyser.connect(ctxAudio.destination);
+
+const data=new Uint8Array(analyser.frequencyBinCount);
+
+/* VISUALIZER */
+const viz=document.getElementById('viz');
+const vctx=viz.getContext('2d');
+
+function resizeViz(){
+  viz.width=viz.offsetWidth;
+  viz.height=120;
+}
+resizeViz();
+window.addEventListener('resize',resizeViz);
+
+/* BACKGROUND */
+const bg=document.getElementById('bg');
+const bgctx=bg.getContext('2d');
+
+function resizeBG(){
+  bg.width=window.innerWidth;
+  bg.height=window.innerHeight;
+}
+resizeBG();
+window.addEventListener('resize',resizeBG);
+
+function animate(){
+  requestAnimationFrame(animate);
+
+  analyser.getByteFrequencyData(data);
+
+  vctx.clearRect(0,0,viz.width,viz.height);
+
+  let width=viz.width/data.length;
+
+  data.forEach((v,i)=>{
+    let h=v*0.7;
+
+    const gradient=vctx.createLinearGradient(0,0,0,viz.height);
+    gradient.addColorStop(0,'#00ff99');
+    gradient.addColorStop(1,'#00c3ff');
+
+    vctx.fillStyle=gradient;
+
+    vctx.beginPath();
+    vctx.roundRect(i*width,viz.height-h,width-3,h,8);
+    vctx.fill();
+  });
+
+  let avg=data.reduce((a,b)=>a+b,0)/data.length;
+
+  bgctx.clearRect(0,0,bg.width,bg.height);
+
+  const gradient=bgctx.createRadialGradient(
+    bg.width/2,bg.height/2,100,
+    bg.width/2,bg.height/2,700
+  );
+
+  gradient.addColorStop(0,`rgba(0,255,153,${avg/255})`);
+  gradient.addColorStop(0.4,`rgba(0,195,255,${avg/600})`);
+  gradient.addColorStop(1,'transparent');
+
+  bgctx.fillStyle=gradient;
+  bgctx.fillRect(0,0,bg.width,bg.height);
+}
+
+animate();
+
+/* THEME */
+function setTheme(mode){
+  document.body.className=mode;
+  localStorage.setItem('theme',mode);
+}
+
+const savedTheme=localStorage.getItem('theme');
+if(savedTheme) document.body.className=savedTheme;
+
+/* BASS */
+function toggleBass(){
+  bassOn=!bassOn;
+  bass.gain.value=bassOn?12:0;
+}
+
+/* REPEAT */
+function toggleRepeat(){
+  repeat=!repeat;
+  document.getElementById('repeat').textContent=
+    repeat?'🔁 ON':'🔁 OFF';
+}
+
+/* DATABASE */
+const req=indexedDB.open('musicDB',1);
+
+req.onupgradeneeded=e=>{
+  db=e.target.result;
+  db.createObjectStore('songs',{
+    keyPath:'id',
+    autoIncrement:true
+  });
+};
+
+req.onsuccess=e=>{
+  db=e.target.result;
+  load();
+};
+
+/* UPLOAD */
+document.getElementById('file').addEventListener('change',e=>{
+
+  [...e.target.files].forEach(file=>{
+
+    const reader=new FileReader();
+
+    reader.onload=()=>{
+
+      let tx=db.transaction('songs','readwrite');
+
+      tx.objectStore('songs').add({
+        name:file.name,
+        data:reader.result
+      });
+
+      tx.oncomplete=load;
+    };
+
+    reader.readAsDataURL(file);
+  });
+});
+
+function load(){
+
+  let tx=db.transaction('songs');
+
+  tx.objectStore('songs').getAll().onsuccess=e=>{
+    songs=e.target.result;
+    filtered=songs;
+    render();
+  };
+}
+
+function render(){
+
+  list.innerHTML='';
+
+  filtered.forEach((song,i)=>{
+
+    const li=document.createElement('li');
+
+    const name=document.createElement('div');
+    name.className='songName';
+    name.textContent=song.name;
+    name.onclick=()=>play(songs.indexOf(song));
+
+    const del=document.createElement('div');
+    del.className='delete';
+    del.textContent='🗑';
+    del.onclick=()=>deleteSong(song.id);
+
+    li.appendChild(name);
+    li.appendChild(del);
+
+    list.appendChild(li);
+  });
+}
+
+/* SEARCH */
+search.addEventListener('input',()=>{
+
+  filtered=songs.filter(song=>
+    song.name.toLowerCase().includes(
+      search.value.toLowerCase()
+    )
+  );
+
+  render();
+});
+
+/* PLAY */
+function play(i){
+
+  if(ctxAudio.state==='suspended') ctxAudio.resume();
+
+  index=i;
+
+  audio.src=songs[i].data;
+  audio.play();
+
+  now.textContent='Playing: '+songs[i].name;
+  info.textContent=songs[i].name;
+}
+
+function next(){
+  if(songs.length)
+    play((index+1)%songs.length);
+}
+
+function prev(){
+  if(songs.length)
+    play((index-1+songs.length)%songs.length);
+}
+
+function deleteSong(id){
+
+  let tx=db.transaction('songs','readwrite');
+
+  tx.objectStore('songs').delete(id);
+
+  tx.oncomplete=load;
+}
+
+audio.addEventListener('ended',()=>{
+  repeat?play(index):next();
+});
+
+/* YOUTUBE SEARCH */
+function searchYT(){
+
+  const query=document.getElementById('ytSearch').value.trim();
+
+  if(!query) return;
+
+  const embed=`https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(query)}`;
+
+  document.getElementById('ytFrame').src=embed;
+}
+</script>
+
+</body>
+</html>
